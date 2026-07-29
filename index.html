@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Mrittika ❤️</title>
+    <style>
+        /* ... existing styles ... */
+        @import url('https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@300;400;600;700&family=Great+Vibes&display=swap');
+
+        :root {
+            --bg-color: #050510;
+            --box-color: #ff2a5f;
+            --box-shadow: #c10037;
+            --ribbon-color: #ffd700;
+            --ribbon-shadow: #d4af37;
+            --text-glow: #ff758c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Anek Bangla', sans-serif;
+            background: var(--bg-color);
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            perspective: 1500px;
+            transition: background 2s ease;
+        }
+
+        /* Intro Scene */
+        #intro-scene {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-color);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+            cursor: pointer;
+        }
+
+        .archery-container {
+            position: relative;
+            width: 320px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+        }
+
+        .bow {
+            position: absolute;
+            left: 0;
+            width: 80px;
+            height: 120px;
+        }
+
+        .bow svg { width: 100%; height: 100%; }
+
+        .arrow {
+            position: absolute;
+            left: -10px;
+            width: 140px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s cubic-bezier(0.8, 0, 1, 1);
+        }
+
+        .arrow svg { width: 100%; height: 100%; }
+
+        .arrow.shoot {
+            transform: translateX(220px);
+        }
+
+        .target-heart {
+            position: absolute;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            animation: pulseHeart 1s infinite alternate;
+            filter: drop-shadow(0 0 15px rgba(255, 42, 95, 0.9));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .heart-svg {
+            width: 100%;
+            height: 100%;
+            fill: #ff2a5f;
+            transition: fill 0.3s, filter 0.3s;
+        }
+
+        .target-heart.hit {
+            animation: none;
+            transform: scale(1.5);
+            opacity: 0;
+            transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+        }
+
+        .target-heart.hit .heart-svg {
+            fill: #fff;
+            filter: drop-shadow(0 0 40px #fff);
+        }
+
+        .intro-hint {
+            margin-top: 50px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            animation: pulseText 2s infinite;
+        }
+
+        /* Existing styles below */
+        #main-scene {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0; /* Hidden initially */
+            pointer-events: none;
+            transition: opacity 1.5s ease 0.5s; /* Delay to allow intro to fade */
+        }
+        
+        #main-scene.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Magical Background */
+        .stars { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .star { position: absolute; background: white; border-radius: 50%; animation: twinkle infinite alternate; }
+        @keyframes twinkle { 0% { opacity: 0.2; transform: scale(0.5); } 100% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 10px white; } }
+        .shooting-star { position: absolute; width: 100px; height: 2px; background: linear-gradient(90deg, white, transparent); animation: shoot 3s infinite linear; opacity: 0; }
+        @keyframes shoot { 0% { transform: translateX(0) translateY(0) rotate(-45deg); opacity: 1; } 100% { transform: translateX(-1000px) translateY(1000px) rotate(-45deg); opacity: 0; } }
+
+        /* The 3D Scene */
+        .scene { position: relative; z-index: 10; width: 200px; height: 200px; transform-style: preserve-3d; transform: rotateX(-20deg) rotateY(45deg); transition: transform 1s ease; cursor: pointer; }
+        .scene:hover { transform: rotateX(-20deg) rotateY(65deg) scale(1.05); }
+        .scene.open { transform: rotateX(-10deg) rotateY(0deg) scale(0.8) translateY(150px); cursor: default; }
+
+        /* The Box */
+        .box { position: absolute; width: 100%; height: 100%; transform-style: preserve-3d; }
+        .box-face { position: absolute; width: 200px; height: 200px; background: var(--box-color); border: 2px solid var(--box-shadow); transform-style: preserve-3d; transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1); display: flex; justify-content: center; align-items: center; box-shadow: inset 0 0 50px rgba(0,0,0,0.3); }
+        .ribbon-v, .ribbon-h { position: absolute; background: var(--ribbon-color); box-shadow: inset 0 0 10px rgba(0,0,0,0.2); }
+        .ribbon-v { width: 30px; height: 100%; } .ribbon-h { width: 100%; height: 30px; }
+        .front { transform: translateZ(100px); } .back { transform: rotateY(180deg) translateZ(100px); } .right { transform: rotateY(90deg) translateZ(100px); } .left { transform: rotateY(-90deg) translateZ(100px); } .bottom { transform: rotateX(-90deg) translateZ(100px); background: var(--box-shadow); }
+
+        /* Lid */
+        .lid { position: absolute; width: 210px; height: 210px; top: -5px; left: -5px; transform-style: preserve-3d; transform: translateZ(105px); transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1); z-index: 2; }
+        .lid-face { position: absolute; background: var(--box-color); border: 2px solid var(--box-shadow); box-shadow: inset 0 0 30px rgba(0,0,0,0.2); }
+        .lid-top { width: 210px; height: 210px; display: flex; justify-content: center; align-items: center; }
+        .lid-front { width: 210px; height: 40px; transform: rotateX(-90deg) translateZ(105px) translateY(20px); } .lid-back { width: 210px; height: 40px; transform: rotateX(90deg) translateZ(105px) translateY(-20px); } .lid-right { width: 40px; height: 210px; transform: rotateY(90deg) translateZ(105px) translateX(-20px); } .lid-left { width: 40px; height: 210px; transform: rotateY(-90deg) translateZ(105px) translateX(20px); }
+        
+        .bow-knot { position: absolute; width: 60px; height: 60px; top: 50%; left: 50%; transform: translate(-50%, -50%) translateZ(1px); }
+        .bow-knot::before, .bow-knot::after { content: ''; position: absolute; width: 40px; height: 40px; background: transparent; border: 8px solid var(--ribbon-color); border-radius: 50% 50% 0 50%; transform: rotate(45deg); box-shadow: inset 0 0 5px rgba(0,0,0,0.3); }
+        .bow-knot::before { left: -25px; top: 0; } .bow-knot::after { right: -25px; top: 0; transform: rotate(135deg); border-radius: 50% 50% 50% 0; }
+        .bow-center { position: absolute; width: 25px; height: 25px; background: var(--ribbon-color); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 10px rgba(0,0,0,0.5); z-index: 2; }
+
+        .scene.open .lid { transform: translateZ(105px) translateY(-250px) rotateX(45deg) rotateY(45deg); opacity: 0; transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 1s 0.5s; }
+        .scene.open .front { transform: translateZ(100px) rotateX(-90deg); transform-origin: bottom; } .scene.open .back { transform: rotateY(180deg) translateZ(100px) rotateX(-90deg); transform-origin: bottom; } .scene.open .right { transform: rotateY(90deg) translateZ(100px) rotateX(-90deg); transform-origin: bottom; } .scene.open .left { transform: rotateY(-90deg) translateZ(100px) rotateX(-90deg); transform-origin: bottom; }
+
+        .magic-light { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 10px; height: 10px; background: white; border-radius: 50%; box-shadow: 0 0 100px 50px rgba(255, 255, 255, 0.8), 0 0 200px 100px var(--text-glow); opacity: 0; transition: opacity 1s 0.5s; }
+        .scene.open .magic-light { opacity: 1; animation: pulseLight 2s infinite alternate; }
+        @keyframes pulseLight { 0% { transform: translate(-50%, -50%) scale(1); } 100% { transform: translate(-50%, -50%) scale(1.5); } }
+
+        /* Multi-Page Message Card */
+        .message-card { position: absolute; top: 50%; left: 50%; width: 90vw; max-width: 650px; height: 70vh; max-height: 500px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(255,255,255,0.2); transform: translate(-50%, -50%) translateY(200px) scale(0.5); opacity: 0; z-index: 20; pointer-events: none; transition: all 1.5s cubic-bezier(0.25, 1, 0.5, 1); overflow: hidden; }
+        .scene.open ~ .message-card { transform: translate(-50%, -50%) translateY(0) scale(1); opacity: 1; pointer-events: auto; transition-delay: 1s; }
+
+        .page { position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding: 40px; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; transform: translateX(50px) scale(0.95); transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); pointer-events: none; text-align: center; }
+        .page.active { opacity: 1; transform: translateX(0) scale(1); pointer-events: auto; }
+        .page.exit { opacity: 0; transform: translateX(-50px) scale(0.95); }
+
+        .page h1 { font-family: 'Great Vibes', cursive; color: #ffb3c1; font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 20px; text-shadow: 0 0 10px rgba(255, 179, 193, 0.5); }
+        .page p { font-size: clamp(1.2rem, 3vw, 1.6rem); line-height: 1.6; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5); margin-bottom: 30px; }
+        .signature { font-family: 'Anek Bangla', sans-serif; font-size: 1.8rem; color: #ffd700; margin-top: 20px; font-weight: 600; }
+
+        .next-btn { background: linear-gradient(135deg, #ff2a5f, #ff758c); color: white; border: none; padding: 12px 30px; border-radius: 30px; font-size: 1.2rem; font-family: 'Anek Bangla', sans-serif; cursor: pointer; box-shadow: 0 10px 20px rgba(255, 42, 95, 0.4); transition: all 0.3s; margin-top: auto; }
+        .next-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 15px 25px rgba(255, 42, 95, 0.6); }
+
+        .page-image {
+            width: clamp(100px, 25vw, 140px);
+            height: clamp(100px, 25vw, 140px);
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffb3c1;
+            box-shadow: 0 0 20px rgba(255, 179, 193, 0.6);
+            margin-bottom: 20px;
+            animation: floatImage 4s ease-in-out infinite;
+        }
+
+        @keyframes floatImage {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .sparkle { position: absolute; width: 4px; height: 4px; background: white; border-radius: 50%; box-shadow: 0 0 10px 2px white; opacity: 0; z-index: 15; pointer-events: none; }
+        
+        .instruction { position: absolute; bottom: 40px; width: 100%; text-align: center; font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: rgba(255,255,255,0.9); letter-spacing: 2px; animation: pulseText 2s infinite; pointer-events: none; transition: opacity 0.5s; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+        .scene.open ~ .instruction { opacity: 0; }
+        @keyframes pulseText { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+        
+        .audio-btn { position: fixed; top: 20px; right: 20px; z-index: 100; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: white; width: 50px; height: 50px; border-radius: 50%; font-size: 1.2rem; display: flex; justify-content: center; align-items: center; cursor: pointer; backdrop-filter: blur(10px); transition: all 0.3s; opacity: 0; pointer-events: none; }
+        .audio-btn.show { opacity: 1; pointer-events: auto; }
+        .audio-btn:hover { background: rgba(255,255,255,0.3); transform: scale(1.1); }
+
+        .progress-dots { position: absolute; bottom: 20px; display: flex; gap: 10px; left: 50%; transform: translateX(-50%); }
+        .dot { width: 10px; height: 10px; background: rgba(255,255,255,0.3); border-radius: 50%; transition: all 0.3s; }
+        .dot.active { background: #ffb3c1; transform: scale(1.3); box-shadow: 0 0 10px #ffb3c1; }
+
+        @keyframes pulseHeart { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+        
+        /* Broken Heart particles */
+        .heart-piece { position: absolute; font-size: 1.5rem; opacity: 0; pointer-events: none; }
+        .shockwave { position: absolute; width: 10px; height: 10px; border-radius: 50%; border: 5px solid #ff2a5f; opacity: 0; pointer-events: none; transform: translate(-50%, -50%); box-shadow: 0 0 20px #ff2a5f, inset 0 0 20px #ff2a5f; }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="assets/audio/hbd.mp4" type="audio/mp4">
+    </audio>
+    <button class="audio-btn" id="audioBtn" title="Play Music">🎵</button>
+
+    <!-- 1. Intro Archery Scene -->
+    <div id="intro-scene">
+        <div class="archery-container">
+            <div class="bow">
+                <svg viewBox="0 0 100 100" class="bow-svg">
+                    <path d="M 30,10 Q 70,50 30,90" fill="none" stroke="#ffd700" stroke-width="4" stroke-linecap="round"/>
+                    <!-- The string is slightly pulled back -->
+                    <path id="bow-string" d="M 30,10 L 10,50 L 30,90" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="arrow" id="arrow">
+                <svg viewBox="0 0 100 100" class="arrow-svg">
+                    <line x1="0" y1="50" x2="80" y2="50" stroke="#fff" stroke-width="3"/>
+                    <polygon points="80,50 65,40 65,60" fill="#ff2a5f"/>
+                    <line x1="0" y1="50" x2="15" y2="40" stroke="#fff" stroke-width="2"/>
+                    <line x1="0" y1="50" x2="15" y2="60" stroke="#fff" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="target-heart" id="targetHeart">
+                <svg viewBox="0 0 32 29.6" class="heart-svg">
+                    <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="intro-hint">Tap to aim for the heart...</div>
+    </div>
+
+    <!-- 2. Main Gift Box Scene -->
+    <div id="main-scene">
+        <div class="stars" id="stars"></div>
+
+        <div class="scene" id="giftBox">
+            <div class="box">
+                <div class="magic-light"></div>
+                <div class="box-face front"><div class="ribbon-v"></div></div>
+                <div class="box-face back"><div class="ribbon-v"></div></div>
+                <div class="box-face right"><div class="ribbon-v"></div></div>
+                <div class="box-face left"><div class="ribbon-v"></div></div>
+                <div class="box-face bottom"></div>
+                
+                <div class="lid">
+                    <div class="lid-face lid-top">
+                        <div class="ribbon-v"></div><div class="ribbon-h"></div>
+                        <div class="bow-knot"><div class="bow-center"></div></div>
+                    </div>
+                    <div class="lid-face lid-front"><div class="ribbon-v"></div></div>
+                    <div class="lid-face lid-back"><div class="ribbon-v"></div></div>
+                    <div class="lid-face lid-right"><div class="ribbon-h" style="width:100%;height:30px;transform:rotate(90deg);"></div></div>
+                    <div class="lid-face lid-left"><div class="ribbon-h" style="width:100%;height:30px;transform:rotate(90deg);"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instruction">Tap the Gift ❤️</div>
+
+        <div class="message-card">
+            <!-- Page 1 -->
+            <div class="page active" id="page0">
+                <img src="assets/images/1000274194.jpeg" class="page-image" alt="Mrittika">
+                <h1>Happy Birthday! 🎂</h1>
+                <p>শুভ জন্মদিন, আমার প্রিয় বউ। ❤️</p>
+                <button class="next-btn" onclick="nextPage(0)">Next ✨</button>
+            </div>
+            <!-- Page 2 -->
+            <div class="page" id="page1">
+                <img src="assets/images/864945d0-5f42-4db9-8446-3981dce23921-1_all_11435.jpeg" class="page-image" alt="Mrittika">
+                <p>জীবনের সবচেয়ে সুন্দর ঘটনাগুলোর মধ্যে তুমি অন্যতম। তোমাকে পাওয়ার পর বুঝেছি, ভালোবাসা শুধু একটি অনুভূতি নয়—এটা এক ধরনের শান্তি, এক ধরনের আশ্রয়।</p>
+                <button class="next-btn" onclick="nextPage(1)">Next ✨</button>
+            </div>
+            <!-- Page 3 -->
+            <div class="page" id="page2">
+                <img src="assets/images/864945d0-5f42-4db9-8446-3981dce23921-1_all_17820%20(1).jpeg" class="page-image" alt="Mrittika">
+                <p>তুমি আমার হাসির কারণ, কঠিন সময়ের শক্তি, আর ভালো দিনগুলোর সবচেয়ে সুন্দর অংশ। তোমার সাথে কাটানো প্রতিটি মুহূর্ত আমার কাছে অমূল্য স্মৃতি। আমি হয়তো সবসময় নিখুঁত হতে পারি না, কিন্তু একটা ব্যাপারে নিশ্চিত—আমি সবসময় তোমাকে মন থেকে ভালোবেসেছি এবং ভালোবেসে যাব।</p>
+                <button class="next-btn" onclick="nextPage(2)">Next ✨</button>
+            </div>
+            <!-- Page 4 -->
+            <div class="page" id="page3">
+                <img src="assets/images/864945d0-5f42-4db9-8446-3981dce23921-1_all_19983.jpeg" class="page-image" alt="Mrittika">
+                <p>আজ তোমার এই বিশেষ দিনে আমি শুধু এটুকুই চাই, উপরওয়ালা তোমার জীবনের প্রতিটি দিন সুখ, শান্তি আর ভালোবাসায় ভরে রাখুক। তোমার সব স্বপ্ন পূরণ হোক, আর তোমার মুখের হাসিটা যেন কখনো ম্লান না হয়।</p>
+                <button class="next-btn" onclick="nextPage(3)">Next ✨</button>
+            </div>
+            <!-- Page 5 -->
+            <div class="page" id="page4">
+                <img src="assets/images/864945d0-5f42-4db9-8446-3981dce23921-1_all_22853%20(1).jpeg" class="page-image" alt="Mrittika">
+                <p>শুভ জন্মদিন, আমার বউ, আমার ভালোবাসা, আমার সবচেয়ে আপন মানুষ। ❤️✨</p>
+                <div class="signature">ইতি তোমার,<br>Raj</div>
+            </div>
+
+            <div class="progress-dots" id="dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Intro Animation Logic
+        const introScene = document.getElementById('intro-scene');
+        const mainScene = document.getElementById('main-scene');
+        const arrow = document.getElementById('arrow');
+        const targetHeart = document.getElementById('targetHeart');
+        const bowString = document.getElementById('bow-string');
+        const audioBtn = document.getElementById('audioBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        
+        let introDone = false;
+        let isPlaying = false;
+
+        introScene.addEventListener('click', () => {
+            if (introDone) return;
+            introDone = true;
+            
+            // Snap the bow string forward
+            bowString.setAttribute('d', 'M 30,10 L 30,50 L 30,90');
+            
+            // Shoot arrow
+            arrow.classList.add('shoot');
+            
+            // Start music on first interaction
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                audioBtn.innerText = '🎵';
+                audioBtn.classList.add('show');
+            }).catch(e => console.log("Audio play failed", e));
+            
+            // Impact
+            setTimeout(() => {
+                targetHeart.classList.add('hit');
+                createHeartExplosion();
+            }, 300); // time arrow takes to reach heart
+            
+            // Transition to main scene
+            setTimeout(() => {
+                introScene.style.opacity = '0';
+                setTimeout(() => {
+                    introScene.style.display = 'none';
+                    mainScene.classList.add('active');
+                }, 1000);
+            }, 1200);
+        });
+
+        function createHeartExplosion() {
+            const rect = targetHeart.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            let shockwave = document.createElement('div');
+            shockwave.className = 'shockwave';
+            introScene.appendChild(shockwave);
+            shockwave.style.left = centerX + 'px';
+            shockwave.style.top = centerY + 'px';
+            shockwave.animate([
+                { transform: 'translate(-50%, -50%) scale(1)', opacity: 1, borderWidth: '30px' },
+                { transform: 'translate(-50%, -50%) scale(25)', opacity: 0, borderWidth: '1px' }
+            ], { duration: 600, easing: 'ease-out', fill: 'forwards' });
+
+            for(let i=0; i<30; i++) {
+                let piece = document.createElement('div');
+                piece.className = 'heart-piece';
+                
+                if (i % 4 === 0) {
+                    piece.innerText = '✨';
+                } else {
+                    piece.style.width = '12px';
+                    piece.style.height = '12px';
+                    piece.style.background = '#ff2a5f';
+                    piece.style.borderRadius = '50%';
+                    piece.style.boxShadow = '0 0 15px #ff2a5f';
+                }
+
+                introScene.appendChild(piece);
+                piece.style.left = centerX + 'px';
+                piece.style.top = centerY + 'px';
+                
+                let angle = Math.random() * Math.PI * 2;
+                let velocity = Math.random() * 200 + 50;
+                let tx = Math.cos(angle) * velocity;
+                let ty = Math.sin(angle) * velocity;
+                
+                piece.animate([
+                    { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                    { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0)`, opacity: 0 }
+                ], { duration: Math.random() * 600 + 400, easing: 'ease-out', fill: 'forwards' });
+            }
+        }
+
+        // --- Main Scene Logic Below --- //
+
+        function toggleAudio() {
+            if(isPlaying) {
+                bgMusic.pause();
+                audioBtn.innerText = '🔇';
+            } else {
+                bgMusic.play().catch(e => console.log(e));
+                audioBtn.innerText = '🎵';
+            }
+            isPlaying = !isPlaying;
+        }
+        audioBtn.addEventListener('click', toggleAudio);
+
+        // Generate Starry Background
+        const starsContainer = document.getElementById('stars');
+        const numberOfStars = 200;
+        for (let i = 0; i < numberOfStars; i++) {
+            let star = document.createElement('div');
+            star.className = 'star';
+            let size = Math.random() * 3 + 1;
+            star.style.width = size + 'px'; star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + 'vw'; star.style.top = Math.random() * 100 + 'vh';
+            star.style.animationDuration = (Math.random() * 3 + 1) + 's'; star.style.animationDelay = (Math.random() * 2) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        setInterval(() => {
+            let shootingStar = document.createElement('div');
+            shootingStar.className = 'shooting-star';
+            shootingStar.style.left = (Math.random() * 50 + 50) + 'vw'; shootingStar.style.top = (Math.random() * 30) + 'vh';
+            starsContainer.appendChild(shootingStar);
+            setTimeout(() => shootingStar.remove(), 3000);
+        }, 3000);
+
+        // Gift Box Interaction
+        const giftBox = document.getElementById('giftBox');
+        let isOpened = false;
+
+        giftBox.addEventListener('click', () => {
+            if (!isOpened) {
+                isOpened = true;
+                giftBox.classList.add('open');
+                document.body.style.background = 'radial-gradient(circle at center, #2b0f1b 0%, #050510 100%)';
+                createSparkles();
+            }
+        });
+
+        function createSparkles() {
+            const boxRect = giftBox.getBoundingClientRect();
+            const centerX = boxRect.left + boxRect.width / 2;
+            const centerY = boxRect.top + boxRect.height / 2;
+
+            for(let i=0; i<80; i++) {
+                let sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                document.body.appendChild(sparkle);
+                sparkle.style.left = centerX + 'px'; sparkle.style.top = centerY + 'px';
+                
+                let angle = Math.random() * Math.PI * 2;
+                let velocity = Math.random() * 150 + 50;
+                let tx = Math.cos(angle) * velocity + (Math.random()*200 - 100);
+                let ty = -Math.abs(Math.sin(angle)) * velocity - (Math.random()*300 + 100);
+                
+                sparkle.animate([
+                    { transform: `translate(0,0) scale(1)`, opacity: 1 },
+                    { transform: `translate(${tx}px, ${ty}px) scale(0)`, opacity: 0 }
+                ], { duration: Math.random() * 1500 + 1000, easing: 'cubic-bezier(0.25, 1, 0.5, 1)', fill: 'forwards' });
+                setTimeout(() => sparkle.remove(), 2500);
+            }
+        }
+        
+        document.addEventListener('mousemove', (e) => {
+            if(mainScene.classList.contains('active')) {
+                const x = (e.clientX / window.innerWidth - 0.5) * 20;
+                const y = (e.clientY / window.innerHeight - 0.5) * 20;
+                starsContainer.style.transform = `translate(${x}px, ${y}px)`;
+            }
+        });
+
+        // Pagination Logic
+        function nextPage(currentIndex) {
+            const current = document.getElementById('page' + currentIndex);
+            const next = document.getElementById('page' + (currentIndex + 1));
+            
+            if (current && next) {
+                current.classList.remove('active');
+                current.classList.add('exit');
+                next.classList.add('active');
+                
+                const dots = document.querySelectorAll('.dot');
+                if(dots[currentIndex]) dots[currentIndex].classList.remove('active');
+                if(dots[currentIndex + 1]) dots[currentIndex + 1].classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
